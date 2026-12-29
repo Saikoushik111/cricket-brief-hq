@@ -184,8 +184,9 @@ pre{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;ove
   <pre id="schemaText"></pre>
 </dialog>
 <dialog id="gem" aria-labelledby="gemH">
-  <div class="head"><h2 id="gemH">Gemini card prompt</h2><div class="row"><button class="main" data-act="copy-gem">Copy prompt</button><button data-act="close-gem">Close</button></div></div>
+  <div class="head"><h2 id="gemH">Gemini image prompt</h2><div class="row"><button class="main" data-act="copy-gem">Copy prompt</button><button data-act="close-gem">Close</button></div></div>
   <p class="small muted" id="gemStory" style="margin-bottom:12px"></p>
+  <div class="seg" id="gemFmt" role="group" aria-label="Choose an image type" style="margin-bottom:12px"></div>
   <div class="seg" id="gemCards" role="group" aria-label="Choose a card" style="margin-bottom:14px"></div>
   <pre id="gemText"></pre>
 </dialog>
@@ -344,33 +345,21 @@ function scriptText(){
     ...arr(h.beats).map(b => `[${b.time}] ${b.label}\nVO: ${beatVo(b)}\nVisual: ${b.visual}\n`), `CTA (${h.cta?.type}): ${h.cta?.line}`].join('\n');
 }
 /* ---------- Gemini prompt: text-only cards, four colours ---------- */
-let gem = {idea:null, card:0}; // card 0 = full set
-function gemCards(){
-  if (gem.idea) return [{name:'Card', heading:'', lines:[gem.idea.title, gem.idea.cta]}];
-  const h = D.heroPick, out = [{name:'Frame 1', heading:'', lines:[frame()]}];
-  arr(h.beats).forEach(b => { if (arr(b.card?.lines).length) out.push({name:b.label, heading:b.card.heading||'', lines:b.card.lines}); });
-  if (out.length===1) arr(h.facts).forEach((f,i) => out.push({name:'Fact '+(i+1), heading:'', lines:[f]})); // older briefs without cards
-  return out.map(c => ({...c, lines:arr(c.lines).filter(l => l && !/\[VERIFY\]/.test(l))})).filter(c => c.lines.length);
+let gem = {idea:null, fmt:'cards', card:0}; // card 0 = full set
+const FMT = { cards:'Reel cards', cover:'IG / Shorts cover', thumb:'YT thumbnail (16:9)' };
+// Words and small label for a cover or thumbnail
+function gemTitle(){
+  if (gem.idea) return {main:gem.idea.title, tag:''};
+  const s = D.series;
+  return {main:frame(), tag:s ? `Part ${s.part}/${s.total}` : ''};
 }
-function gemPrompt(){
-  const all = gemCards(), one = gem.card || all.length===1, list = one ? [all[(gem.card||1)-1]] : all;
-  const block = (c,i) => `${one?'EXACT TEXT':`CARD ${i+1} (${c.name})`}\n` + (c.heading?`Heading, grey: "${c.heading}"\n`:'') + c.lines.map((l,k)=>`${k?'Supporting line, blue':'Main line, largest, orange'}: "${l}"`).join('\n');
-  return `${one?'Create 1 vertical image':`Create ${list.length} separate vertical images, one per card below. Make Card 1 first, then make the next one each time I say "next". Keep the same design on every card`}. It is a text-only cricket stat card for an Instagram Reel.
-
-FORMAT
-- 9:16 portrait, 1080 x 1920 pixels.
-- Keep all text in the middle of the frame, with clear empty space at the top, bottom and sides.
-
-COLOURS: use only these four
+const COLOURS = (o,b,g) => `COLOURS: use only these four
 - Black #0B0B0B: full background
-- Orange #E76624: main line
-- Blue #338CED: supporting lines
-- Grey #B3B3B3: heading and thin divider lines
-- No white, red, green, yellow or any other colour. No gradients, glow or texture.
-
-${list.map(block).join('\n\n')}
-
-TEXT RULES
+- Orange #E76624: ${o}
+- Blue #338CED: ${b}
+- Grey #B3B3B3: ${g}
+- No white, red, green, yellow or any other colour. No gradients, glow or texture.`;
+const RULES = `TEXT RULES
 - Show only the text inside the quotation marks. Do not show the quotation marks or the labels.
 - Copy every letter, number, slash, bracket and hyphen exactly. Some words are Telugu written in English letters: do not translate or correct them.
 - Do not add any other words, numbers, dates, captions or watermarks.
@@ -381,15 +370,57 @@ DO NOT INCLUDE
 - No photos, team logos, flags, trophies, stadiums, bats, balls or icons.
 - Only text, numbers, thin lines and plain rectangles.
 
-Before you finish, check that every number matches the text above exactly.`;
+Before you finish, check that every word and number matches the text above exactly.`;
+function titlePrompt(){
+  const {main,tag} = gemTitle(), num = /\d/.test(main), cover = gem.fmt==='cover';
+  return `Create 1 ${cover?'vertical cover image for an Instagram Reel and YouTube Short':'horizontal YouTube thumbnail'}. It is a text-only cricket design that must be readable at a very small size.
+
+FORMAT
+${cover ? `- 9:16 portrait, 1080 x 1920 pixels.
+- Put all text inside the centre square (1080 x 1080), so nothing is cut off in the profile grid.
+- Leave the top and bottom areas plain black.` : `- 16:9 landscape, 1280 x 720 pixels.
+- Fill most of the width with the main text, in 1 to 3 lines.
+- Keep the bottom right corner empty, because YouTube shows the video length there.`}
+
+${COLOURS(num?'every number in the main text':'the main text', tag?'the small label and one thick accent line':'one thick accent line', num?'all other words in the main text':'thin divider lines')}
+
+EXACT TEXT
+Main text, as large as possible: "${main}"${tag?`\nSmall label above it, blue: "${tag}"`:''}
+
+${RULES}`;
+}
+function gemCards(){
+  if (gem.idea) return [{name:'Card', heading:'', lines:[gem.idea.title, gem.idea.cta]}];
+  const h = D.heroPick, out = [{name:'Frame 1', heading:'', lines:[frame()]}];
+  arr(h.beats).forEach(b => { if (arr(b.card?.lines).length) out.push({name:b.label, heading:b.card.heading||'', lines:b.card.lines}); });
+  if (out.length===1) arr(h.facts).forEach((f,i) => out.push({name:'Fact '+(i+1), heading:'', lines:[f]})); // older briefs without cards
+  return out.map(c => ({...c, lines:arr(c.lines).filter(l => l && !/\[VERIFY\]/.test(l))})).filter(c => c.lines.length);
+}
+function gemPrompt(){
+  if (gem.fmt!=='cards') return titlePrompt();
+  const all = gemCards(), one = gem.card || all.length===1, list = one ? [all[(gem.card||1)-1]] : all;
+  const block = (c,i) => `${one?'EXACT TEXT':`CARD ${i+1} (${c.name})`}\n` + (c.heading?`Heading, grey: "${c.heading}"\n`:'') + c.lines.map((l,k)=>`${k?'Supporting line, blue':'Main line, largest, orange'}: "${l}"`).join('\n');
+  return `${one?'Create 1 vertical image':`Create ${list.length} separate vertical images, one per card below. Make Card 1 first, then make the next one each time I say "next". Keep the same design on every card`}. It is a text-only cricket stat card for an Instagram Reel.
+
+FORMAT
+- 9:16 portrait, 1080 x 1920 pixels.
+- Keep all text in the middle of the frame, with clear empty space at the top, bottom and sides.
+
+${COLOURS('main line','supporting lines','heading and thin divider lines')}
+
+${list.map(block).join('\n\n')}
+
+${RULES}`;
 }
 function drawGem(){
-  const all = gemCards();
-  $('gemStory').textContent = gem.idea ? gem.idea.title : D.heroPick.title;
+  const all = gem.fmt==='cards' ? gemCards() : [];
+  $('gemStory').textContent = (gem.idea || D.heroPick).title;
+  $('gemFmt').innerHTML = Object.entries(FMT).map(([k,l])=>`<button data-act="gem-fmt" data-k="${k}" aria-pressed="${gem.fmt===k}">${l}</button>`).join('');
+  $('gemCards').hidden = all.length<2;
   $('gemCards').innerHTML = all.length>1 ? ['All cards',...all.map((c,i)=>`${i+1}. ${c.name}`)].map((l,i)=>`<button data-act="gem-card" data-k="${i}" aria-pressed="${gem.card===i}">${esc(l)}</button>`).join('') : '';
   $('gemText').textContent = gemPrompt();
 }
-function openGem(idea){ gem = {idea, card:0}; drawGem(); $('gem').showModal(); $('gem').scrollTop = 0; }
+function openGem(idea){ gem = {idea, fmt:'cards', card:0}; drawGem(); $('gem').showModal(); $('gem').scrollTop = 0; }
 
 function kitText(){
   const k = D.heroPick.postKit?.[kitKey()] || {};
@@ -579,6 +610,7 @@ document.addEventListener('click', e => {
     case 'copy-hook': return copy(hook().line);
     case 'copy-frame': return copy(frame());
     case 'gem': return openGem(k===undefined ? null : D.board[k]);
+    case 'gem-fmt': gem.fmt = k; drawGem(); return $('gemFmt').querySelector(`[data-k="${k}"]`).focus();
     case 'gem-card': gem.card = +k; drawGem(); return $('gemCards').querySelector(`[data-k="${k}"]`).focus();
     case 'copy-gem': return copy(gemPrompt());
     case 'close-gem': return $('gem').close();
