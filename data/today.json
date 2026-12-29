@@ -34,7 +34,7 @@
     "weekStart": "2026-12-28",
     "counts": {
       "reach": 0,
-      "authority": 0,
+      "authority": 1,
       "evergreen": 0
     },
     "targets": {
@@ -42,7 +42,9 @@
       "authority": 3,
       "evergreen": 1
     },
-    "log": {}
+    "log": {
+      "2026-12-29": "authority"
+    }
   },
   "longFormMonth": {
     "month": "2026-12",
@@ -52,7 +54,7 @@
   "heroPick": {
     "title": "India 2026 T20Is: record year, kaani madhyalo oka 0-4 (Part 1/3)",
     "category": "authority",
-    "why": "Year end time ki three-part recap start avuthundi. Ee week moodu categories inka zero lone unnayi.",
+    "why": "Year end time ki three-part recap start avuthundi.",
     "durationSec": 47,
     "hooks": {
       "contrarian": {
@@ -80,37 +82,82 @@
         "time": "5-15s",
         "label": "The peak",
         "vo": "March 8, Ahmedabad. World Cup final lo India 255 for 5 kottindi, New Zealand ni 96 runs tho odinchindi. Idi third title. Crown nilabettukunnaru, adi kuda home lo.",
-        "visual": "Scorecard: IND 255/5, NZ 159. Stamp: won by 96 runs."
+        "visual": "Scorecard: IND 255/5, NZ 159. Stamp: won by 96 runs.",
+        "card": {
+          "heading": "T20 World Cup final",
+          "lines": [
+            "IND 255/5",
+            "NZ 159",
+            "96 runs win"
+          ]
+        }
       },
       {
         "time": "15-22s",
         "label": "The names",
         "vo": "Sanju Samson 46 balls lo 89 kottadu, Player of the Tournament kuda athane. Jasprit Bumrah 15 runs ichi 4 wickets teesadu.",
-        "visual": "Two cutout cards: Samson 89 (46), Bumrah 4/15."
+        "visual": "Two text cards: Samson 89 (46), Bumrah 4/15.",
+        "card": {
+          "heading": "Final lo stars",
+          "lines": [
+            "Samson 89 (46)",
+            "Bumrah 4/15"
+          ]
+        }
       },
       {
         "time": "22-30s",
         "label": "The dip",
         "vo": "June lo captaincy Suryakumar Yadav nunchi Shreyas Iyer ki vachindi. Start baaledu: Ireland meeda 0-2, England meeda 0-4.",
-        "visual": "Captaincy card, then two series scorelines in red: 0-2, 0-4."
+        "visual": "Captaincy card, then two series scorelines in orange and blue: 0-2, 0-4.",
+        "card": {
+          "heading": "June: captaincy change",
+          "lines": [
+            "v Ireland 0-2",
+            "v England 0-4"
+          ]
+        }
       },
       {
         "time": "30-38s",
         "label": "The turn",
         "vo": "Tarvata story maarindi. Pakistan ni 19 runs tho odinchi Asian Games gold. New Zealand lo 3-2. Sri Lanka meeda 3-0.",
-        "visual": "Three result tiles land one by one: GOLD, 3-2, 3-0."
+        "visual": "Three result tiles land one by one: GOLD, 3-2, 3-0.",
+        "card": {
+          "heading": "Tarvata comeback",
+          "lines": [
+            "Asian Games GOLD",
+            "v New Zealand 3-2",
+            "v Sri Lanka 3-0"
+          ]
+        }
       },
       {
         "time": "38-43s",
         "label": "Verdict",
         "vo": "Final count: 43 matches lo 29 wins. Full-member record.",
-        "visual": "Full-screen number: 29 / 43."
+        "visual": "Full-screen number: 29 / 43.",
+        "card": {
+          "heading": "India T20Is 2026",
+          "lines": [
+            "29 wins",
+            "43 matches",
+            "Full-member record"
+          ]
+        }
       },
       {
         "time": "43-47s",
         "label": "CTA",
         "vo": "Part 2 ODIs kosam follow avvandi.",
-        "visual": "Card: PART 2, ODIs, TOMORROW."
+        "visual": "Card: PART 2, ODIs, TOMORROW.",
+        "card": {
+          "heading": "Repu",
+          "lines": [
+            "Part 2: ODIs",
+            "Follow avvandi"
+          ]
+        }
       }
     ],
     "cta": {
