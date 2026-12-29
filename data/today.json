@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "headline": "2026 Men's Recap Trilogy, Part 1/3: T20Is",
+  "series": {
+    "name": "India Men's 2026 Recap Trilogy",
+    "part": 1,
+    "total": 3,
+    "plan": [
+      { "date": "2026-12-29", "part": 1, "title": "T20Is", "status": "today", "cta": "Follow for Part 2" },
+      { "date": "2026-12-30", "part": 2, "title": "ODIs", "status": "upcoming", "cta": "Comment: Gill, Rohit or Kohli?" },
+      { "date": "2026-12-31", "part": 3, "title": "Tests", "status": "upcoming", "cta": "Follow for BGT, Jan 21" }
+    ]
+  },
+  "weekly": {
+    "weekStart": "2026-12-28",
+    "counts": { "reach": 0, "authority": 0, "evergreen": 0 },
+    "targets": { "reach": 3, "authority": 3, "evergreen": 1 },
+    "log": {}
+  },
+  "longFormMonth": { "month": "2026-12", "published": 0, "cap": 2 },
+  "heroPick": {
+    "title": "India's 2026 in T20Is: the record year with a 0-4 in it (Part 1/3)",
+    "category": "authority",
+    "why": "Opens the three-part recap while the year is ending, and all three weekly categories are still at zero.",
+    "durationSec": 47,
+    "hooks": {
+      "contrarian": { "line": "India won a World Cup in 2026, and I still wouldn't call it a clean year.", "frame1": "Champions. Then came 0-4." },
+      "contrast": { "line": "Same team, same year: 255 in a World Cup final, and a 0-4 series loss to England.", "frame1": "255 in final. Then 0-4." },
+      "verdict": { "line": "29 wins in 43 T20Is. India's 2026 is a full-member record.", "frame1": "29 wins. 43 games. Record." }
+    },
+    "beats": [
+      { "time": "0-5s", "label": "Hook", "useHook": true, "vo": "India won a World Cup in 2026, and I still wouldn't call it a clean year.", "visual": "Frame 1 text over a dark card. No logo, no intro." },
+      { "time": "5-15s", "label": "The peak", "vo": "March 8, Ahmedabad. India make 255 for 5 in the World Cup final and beat New Zealand by 96 runs. Third title, crown defended, at home.", "visual": "Scorecard: IND 255/5, NZ 159. Stamp: won by 96 runs." },
+      { "time": "15-22s", "label": "The names", "vo": "Sanju Samson hits 89 off 46 and is Player of the Tournament. Jasprit Bumrah takes 4 for 15.", "visual": "Two cutout cards: Samson 89 (46), Bumrah 4/15." },
+      { "time": "22-30s", "label": "The dip", "vo": "In June, Shreyas Iyer takes over from Suryakumar Yadav. It starts rough: 0-2 against Ireland, 0-4 against England.", "visual": "Captaincy card, then two series scorelines in red: 0-2, 0-4." },
+      { "time": "30-38s", "label": "The turn", "vo": "Then it flips. Asian Games gold, beating Pakistan by 19 runs. 3-2 in New Zealand. 3-0 over Sri Lanka.", "visual": "Three result tiles land one by one: GOLD, 3-2, 3-0." },
+      { "time": "38-43s", "label": "Verdict", "vo": "Final count: 29 wins from 43. A full-member record.", "visual": "Full-screen number: 29 / 43." },
+      { "time": "43-47s", "label": "CTA", "vo": "Follow for Part 2: the ODIs.", "visual": "Card: PART 2, ODIs, TOMORROW." }
+    ],
+    "cta": { "type": "Follow", "line": "Follow for Part 2: the ODIs." },
+    "facts": [
+      "29 wins in 43 T20Is (full-member record)",
+      "T20 World Cup final, Mar 8, Ahmedabad: India 255/5 beat NZ 159 by 96 runs",
+      "Samson 89 (46) in the final, Player of the Tournament; Bumrah 4/15",
+      "Iyer took over from SKY in June: 0-2 v Ireland, 0-4 v England",
+      "Asian Games gold (beat Pakistan by 19 runs, Oct 3); 3-2 away in NZ; 3-0 v Sri Lanka"
+    ]
+  },
+  "board": [
+    { "category": "reach", "title": "Pick 1 from the final: Samson's 89 (46) or Bumrah's 4/15?", "angle": "Two cards, one choice. Give your own verdict first, then hand it over.", "tag": "[ANGLE]", "cta": "Comment: Samson or Bumrah?" },
+    { "category": "authority", "title": "India's 2026 in T20Is: 29 wins in 43 (Part 1/3)", "angle": "Peak, dip, turn. Title in March, 0-2 and 0-4 after the captaincy change, gold and two series wins to close.", "tag": "", "cta": "Follow for Part 2" },
+    { "category": "evergreen", "title": "Samson's World Cup: 97*, 89, 89", "angle": "97* v West Indies, 89 v England, 89 (46) in the final. Player of the Tournament, told in three scorecards.", "tag": "[ANGLE]", "cta": "Share with a Samson fan" }
+  ],
+  "backupTomorrow": {
+    "title": "Part 2/3: India's 2026 in ODIs, from 89 all out to 406/2",
+    "category": "authority",
+    "cta": "Comment: Gill, Rohit or Kohli?"
+  },
+  "backupQueue": [
+    { "date": "2026-12-30", "category": "authority", "title": "Part 2/3: ODIs. 89 all out v NZ, then 406/2 in 43.3 v WI", "cta": "Comment: Gill, Rohit or Kohli?" },
+    { "date": "2026-12-31", "category": "authority", "title": "Part 3/3: Tests. Five played, none lost", "cta": "Follow for BGT, Jan 21" },
+    { "date": "", "category": "reach", "title": "Pick 1 from the final: Samson's 89 (46) or Bumrah's 4/15?", "cta": "Comment: Samson or Bumrah?" },
+    { "date": "", "category": "evergreen", "title": "Samson's World Cup: 97*, 89, 89", "cta": "Share with a Samson fan" }
+  ],
+  "longFormGate": {
+    "status": "pass",
+    "score": 8,
+    "slotId": "jan-1",
+    "title": "India vs Zimbabwe ODI Preview & Selection Audit",
+    "reason": "Upload target is Jan 1, two days before the 1st ODI. The 2026 ODI numbers carry 6-10 minutes. Full squads: [VERIFY]."
+  },
+  "morningFeed": {
+    "date": "2026-12-29",
+    "authority": [
+      "India won 29 of 43 T20Is in 2026, a full-member record.",
+      "T20I leaders in 2026: Ishan Kishan 1,358 runs (1,960 in all T20s), Abhishek Sharma 1,209 at a strike rate of 204.91, Arshdeep Singh 43 wickets."
+    ],
+    "evergreen": ["Sanju Samson's World Cup: 97* v West Indies, 89 v England, 89 (46) in the final, Player of the Tournament."],
+    "reachWatchlist": ["Captaincy change: Shreyas Iyer took over from SKY in June, opened 0-2 v Ireland and 0-4 v England, then closed 3-2 in New Zealand and 3-0 v Sri Lanka."],
+    "depthFlag": "India vs Zimbabwe ODI preview, 8/10. Upload target Jan 1."
+  },
+  "eveningFeed": {
+    "date": "2026-12-29",
+    "reach": [
+      "Turning point of the year: after 0-2 and 0-4, Asian Games gold by beating Pakistan by 19 runs (Oct 3).",
+      "Debate: Samson's 89 (46) or Bumrah's 4/15 as the performance of the World Cup final."
+    ],
+    "authority": ["World Cup final, Mar 8, Ahmedabad: India 255/5, New Zealand 159, margin 96 runs."],
+    "breaking": ["India Men's 2026 season ended Dec 27 in Pune with a 3-0 T20I sweep of Sri Lanka."],
+    "watchlist": ["IND-W vs SA-W T20I, Dec 29: score and result [VERIFY]"],
+    "depthFlag": ""
+  },
+  "factBank": {
+    "T20Is 2026": [
+      "29 wins in 43 T20Is (full-member record)",
+      "T20 World Cup final, Mar 8, Ahmedabad: India 255/5 beat NZ 159 by 96 runs. Third title, crown defended, won at home",
+      "Sanju Samson: 89 (46) in the final, 97* v WI, 89 v ENG, Player of the Tournament",
+      "Jasprit Bumrah 4/15 in the final",
+      "Shreyas Iyer took over from SKY in June: 0-2 v IRE, 0-4 v ENG",
+      "Asian Games gold, beating Pakistan by 19 runs (Oct 3)",
+      "3-2 away in NZ; 3-0 v SL",
+      "Ishan Kishan 1,358 T20I runs (1,960 in all T20s)",
+      "Abhishek Sharma 1,209 T20I runs at a strike rate of 204.91",
+      "Arshdeep Singh 43 wickets"
+    ],
+    "ODIs 2026": [
+      "12 wins in 20 ODIs",
+      "Sep 30, Guwahati: WI 405/7, India 406/2 in 43.3 overs. Gill 223* off 133, Rohit 101 off 75",
+      "89 all out v NZ at Tauranga, lost by 244 runs; India still won the series 3-1",
+      "Shubman Gill 1,158 runs at 96.50; Rohit Sharma 954; Virat Kohli 892",
+      "Kohli's 57th ODI hundred v SL, Dec 19",
+      "Gurnoor Brar 27 wickets"
+    ],
+    "Tests 2026": [
+      "5 Tests, unbeaten: 2 won, 3 drawn",
+      "AFG beaten by an innings and 300 runs. India 564/8d: Gill 126, KL Rahul 100, Sai Sudharsan 81",
+      "Manav Suthar 6/33 v AFG; 23 wickets in 6 innings",
+      "SL series 1-0: won at Galle by 165 runs; 503/9d at the SSC",
+      "NZ series 0-0. Wellington 720/9d: KL Rahul 136, Pant 128, Gill 98, Jaiswal 85, Padikkal 80, Jurel 78",
+      "Akash Deep five-for at Christchurch",
+      "Padikkal 488 runs, KL Rahul 458, Pant 400"
+    ]
+  },
+  "uploadSchedule": [
+    { "id": "jan-1", "month": "2027-01", "label": "Jan Slot 1", "type": "primary", "targetStart": "2027-01-01", "targetEnd": "2027-01-01", "leadTime": "2 days before", "liveLabel": "IND vs ZIM 1st ODI", "liveAt": "2027-01-03T14:00:00+05:30", "liveTimeKnown": true, "title": "India vs Zimbabwe ODI Preview & Selection Audit", "published": false },
+    { "id": "jan-swap", "month": "2027-01", "label": "Jan Optional Swap", "type": "optional", "targetStart": "2027-01-11", "targetEnd": "2027-01-12", "leadTime": "2-3 days before", "liveLabel": "WPL 2027 opener", "liveAt": "2027-01-14T19:30:00+05:30", "liveTimeKnown": true, "title": "TATA WPL 2027 Team-by-Team Tactical Preview", "published": false },
+    { "id": "jan-2", "month": "2027-01", "label": "Jan Slot 2", "type": "primary", "targetStart": "2027-01-18", "targetEnd": "2027-01-19", "leadTime": "2-3 days before", "liveLabel": "BGT 1st Test, Nagpur", "liveAt": "2027-01-21T09:30:00+05:30", "liveTimeKnown": true, "title": "Border-Gavaskar Trophy 2027 Preview: Batting, Spin & Nagpur Matchups", "published": false },
+    { "id": "janfeb-swap", "month": "2027-01", "label": "Jan/Feb Optional Swap", "type": "optional", "targetStart": "2027-01-26", "targetEnd": "2027-01-27", "leadTime": "2-3 days before", "liveLabel": "BGT 2nd Test, Chennai", "liveAt": "2027-01-29T09:30:00+05:30", "liveTimeKnown": true, "title": "Test 1 Audit & Chepauk Conditions Preview", "published": false },
+    { "id": "feb-1", "month": "2027-02", "label": "Feb Slot 1", "type": "primary", "targetStart": "2027-02-08", "targetEnd": "2027-02-09", "leadTime": "2-3 days before", "liveLabel": "BGT 3rd Test, Guwahati", "liveAt": "2027-02-11T00:00:00+05:30", "liveTimeKnown": false, "title": "BGT Mid-Series Tactical Audit & Guwahati Preview", "published": false },
+    { "id": "feb-2", "month": "2027-02", "label": "Feb Slot 2", "type": "primary", "targetStart": "2027-02-24", "targetEnd": "2027-02-25", "leadTime": "2-3 days before", "liveLabel": "BGT 5th Test, Ahmedabad", "liveAt": "2027-02-27T09:30:00+05:30", "liveTimeKnown": true, "title": "BGT Finale Preview: Series Decider Angles & Ahmedabad Matchups", "published": false },
+    { "id": "mar-1", "month": "2027-03", "label": "Mar Slot 1", "type": "primary", "targetStart": "2027-03-06", "targetEnd": "2027-03-08", "leadTime": "3-5 days after BGT ends", "liveLabel": "Day-100 Content Review (~Mar 9)", "liveAt": "2027-03-09T00:00:00+05:30", "liveTimeKnown": false, "liveIsReview": true, "title": "Full BGT Review & 2027 WTC Lessons", "published": false },
+    { "id": "mar-2", "month": "2027-03", "label": "Mar Slot 2", "type": "primary", "targetStart": "2027-03-24", "targetEnd": "2027-03-25", "leadTime": "2-3 days before", "liveLabel": "IPL 2027 scheduled opener", "liveAt": "2027-03-27T00:00:00+05:30", "liveTimeKnown": false, "title": "IPL 2027 Full Preview: Squad Weaknesses & Title Contenders", "published": false }
+  ],
+  "fixtures": [
+    { "start": "2026-12-29", "end": "2026-12-30", "time": "", "title": "IND-W vs SA-W T20Is", "venue": "", "kind": "match", "verify": "Scores, venue and start time", "note": "" },
+    { "start": "2027-01-03", "end": "2027-01-03", "time": "2:00 PM IST", "title": "IND vs ZIM, 1st ODI", "venue": "Eden Gardens, Kolkata", "kind": "match", "verify": "", "note": "Ends ~9:30 PM IST. Use the next morning's completed result." },
+    { "start": "2027-01-06", "end": "2027-01-06", "time": "2:00 PM IST", "title": "IND vs ZIM, 2nd ODI", "venue": "Rajiv Gandhi Intl Stadium, Hyderabad", "kind": "match", "verify": "", "note": "Ends ~9:30 PM IST. Use the next morning's completed result." },
+    { "start": "2027-01-09", "end": "2027-01-09", "time": "2:00 PM IST", "title": "IND vs ZIM, 3rd ODI", "venue": "Wankhede Stadium, Mumbai", "kind": "match", "verify": "", "note": "Squad note: Shreyas Iyer (c), Ishan Kishan (vc/wk); Sikandar Raza (c, ZIM). Ends ~9:30 PM IST." },
+    { "start": "2027-01-14", "end": "2027-02-07", "time": "7:30 PM IST opener", "title": "TATA WPL 2027, opener RCB vs MI", "venue": "Vadodara", "kind": "match", "verify": "", "note": "Season runs Jan 14 to Feb 7." },
+    { "start": "2027-01-21", "end": "2027-01-25", "time": "9:30 AM IST", "title": "IND vs AUS, 1st Test (BGT)", "venue": "VCA Stadium, Jamtha, Nagpur", "kind": "match", "verify": "", "note": "" },
+    { "start": "2027-01-29", "end": "2027-02-02", "time": "9:30 AM IST", "title": "IND vs AUS, 2nd Test (BGT)", "venue": "M. A. Chidambaram Stadium, Chennai", "kind": "match", "verify": "", "note": "" },
+    { "start": "2027-02-07", "end": "2027-02-07", "time": "7:30 PM IST", "title": "TATA WPL 2027 Final", "venue": "Wankhede Stadium, Mumbai", "kind": "match", "verify": "", "note": "" },
+    { "start": "2027-02-11", "end": "2027-02-15", "time": "", "title": "IND vs AUS, 3rd Test (BGT)", "venue": "Barsapara (ACA) Stadium, Guwahati", "kind": "match", "verify": "Start time", "note": "" },
+    { "start": "2027-02-19", "end": "2027-02-23", "time": "9:30 AM IST", "title": "IND vs AUS, 4th Test (BGT)", "venue": "JSCA Intl Stadium Complex, Ranchi", "kind": "match", "verify": "", "note": "" },
+    { "start": "2027-02-27", "end": "2027-03-03", "time": "9:30 AM IST", "title": "IND vs AUS, 5th Test (BGT)", "venue": "Narendra Modi Stadium, Ahmedabad", "kind": "match", "verify": "", "note": "" },
+    { "start": "2027-03-09", "end": "2027-03-09", "time": "", "title": "Day-100 Content Review", "venue": "", "kind": "milestone", "verify": "", "note": "Approximate date (~Mar 9)." },
+    { "start": "2027-03-27", "end": "2027-03-27", "time": "", "title": "IPL 2027 scheduled opener", "venue": "", "kind": "match", "verify": "Teams, venue and start time", "note": "" },
+    { "start": "2027-04-07", "end": "2027-04-07", "time": "", "title": "Ugadi Sprint Renewal", "venue": "", "kind": "milestone", "verify": "", "note": "" }
+  ]
+}

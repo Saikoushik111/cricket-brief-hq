@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Cricket Brief HQ</title>
+<meta name="claude:search" content="Dark dashboard for planning daily cricket Reels and long-form videos. Shows today's pick with three hooks, a Frame 1 preview and script, a weekly content balance bar, morning and evening feeds, an upload schedule with countdowns, and a fixture timeline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b3262e'/%3E%3Cpath d='M12 3v26M20 3v26' stroke='%23fff' stroke-width='1.6' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#101412;--surface:#171c1a;--raised:#202724;--line:#2d3632;--line-strong:#46524c;
+  --ink:#eff2ee;--ink-2:#b3bdb7;--ink-3:#8d9992;
+  --reach:#338ced;--authority:#e76624;--evergreen:#00a888;
+  --good:#0aac23;--warn:#fbb315;--crit:#eb6263;
+  --num:"Avenir Next Condensed","Roboto Condensed","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font:700 24px/1.1 var(--num)}
+h2{font-size:17px;line-height:1.3;font-weight:650}
+h3{font-size:16px;line-height:1.35;font-weight:600;text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.muted{color:var(--ink-2)} .small{font-size:14px}
+button,.btn{font:inherit;font-size:14px;font-weight:550;color:var(--ink);background:var(--raised);border:1px solid var(--line-strong);border-radius:7px;padding:7px 13px;min-height:38px;cursor:pointer;white-space:nowrap}
+button:hover,.btn:hover{background:#2a332f}
+button.main{background:var(--ink);color:#121614;border-color:var(--ink)} button.main:hover{background:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible,.btn:focus-within{outline:2px solid #8fc1f8;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+/* header */
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding-top:18px;padding-bottom:12px}
+.id{flex:1 1 260px;min-width:0}
+.id p{margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:550;border:1px solid var(--line-strong);border-radius:99px;padding:3px 11px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+.pill.live::before{background:var(--good)}
+.idrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--ink-2);padding:11px 12px;font-size:15px}
+nav button:hover{background:none;color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+nav button:focus-visible{outline-offset:-3px}
+main.wrap{padding-top:22px;padding-bottom:60px}
+section.tab>*+*{margin-top:24px}
+.notice{border:1px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cat{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--ink-2)}
+.cat i,.key i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.c-reach{--c:var(--reach)}.c-authority{--c:var(--authority)}.c-evergreen{--c:var(--evergreen)}
+.badge{display:inline-block;font-size:13px;font-weight:550;border:1px solid var(--line-strong);border-radius:5px;padding:1px 7px;color:var(--ink-2);white-space:nowrap}
+.badge.verify{border-color:var(--warn);color:var(--warn)}
+.badge.crit{border-color:var(--crit);color:var(--crit)}
+.badge.ok{border-color:var(--good);color:var(--ink)}
+.clock{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+/* next upload */
+.next{display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center}
+.next h2{font-size:22px;margin:4px 0 6px;text-wrap:balance}
+.next .clock{font-size:38px;line-height:1.05;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--ink-2)}
+.facts b{color:var(--ink);font-weight:600}
+/* balance */
+.bar{display:flex;gap:2px;height:22px;background:var(--raised);border-radius:4px;overflow:hidden}
+.bar span{background:var(--c);min-width:0}
+.bar.target{height:6px;margin-top:4px;opacity:.55}
+.barlab{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-2);margin-bottom:6px;flex-wrap:wrap}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;margin-top:14px}
+.key{display:flex;align-items:center;gap:8px;font-size:14px}
+.key .n{margin-left:auto;font:700 19px var(--num);white-space:nowrap}
+.key button{min-height:32px;min-width:32px;padding:0}
+.log{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:#121614;border-color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}
+.hero>div{min-width:0}
+.hero h2.t{font-size:23px;line-height:1.22;margin:6px 0;text-wrap:balance}
+.phone{container-type:inline-size;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line-strong);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:18px;
+  background:repeating-linear-gradient(180deg,#12331f 0 28px,#153b24 28px 56px)}
+.phone p{font:800 15.5cqw/1.08 var(--num);color:#fff;overflow-wrap:break-word}
+.frame label{display:block;font-size:14px;color:var(--ink-2);margin:12px 0 4px}
+input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:7px;padding:8px 10px}
+.hookline{font-size:20px;line-height:1.4;margin:14px 0 18px;text-wrap:pretty}
+.beats{list-style:none;padding:0;border-top:1px solid var(--line)}
+.beats li{display:grid;grid-template-columns:66px 1fr;gap:4px 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.beats .tm{font:700 16px/1.5 var(--num);color:var(--ink-2);white-space:nowrap}
+.beats .vis{font-size:14px;color:var(--ink-2);margin-top:3px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.cta strong{border:1px solid var(--ink);border-radius:5px;padding:2px 9px;font-size:14px}
+details summary{cursor:pointer;font-size:14px;color:var(--ink-2);padding:6px 0}
+ul.plain{padding-left:18px} ul.plain li{margin:5px 0}
+/* lists */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.idea{display:flex;flex-direction:column;gap:8px}
+.idea .foot{margin-top:auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding-top:6px;font-size:14px}
+.items{list-style:none;padding:0}
+.items li{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
+.items li:first-child{border-top:0;padding-top:0}
+.items li>div{min-width:0}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strip .d,.fx .d{font:700 18px/1.25 var(--num)}
+.fx{list-style:none;padding:0}
+.fx li{display:grid;grid-template-columns:170px 1fr auto;gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.fx li.past{color:var(--ink-3)}
+/* schedule */
+.caps{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px}
+.caps b{font:700 20px var(--num)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slot{display:flex;flex-direction:column;gap:10px}
+.slot.pub{opacity:.75}
+.slot .clock{font-size:22px}
+.checks{display:grid;gap:2px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:32px;font-size:15px;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:#eff2ee;flex:none;margin:0}
+.checks input:checked+span{color:var(--ink-3);text-decoration:line-through}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--ink-2);font-weight:550}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(620px,100vw);max-width:none;background:var(--surface);color:var(--ink);border:0;border-left:1px solid var(--line-strong);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+pre{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink-2)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#121614;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:550;opacity:0;pointer-events:none;transition:opacity .15s;max-width:90vw;z-index:20}
+#toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){
+  .cols3,.cols2,.slots{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .hero{grid-template-columns:1fr}
+  .frame{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:end}
+  .phone{padding:13px;border-radius:12px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 14px}.card{padding:16px}
+  nav .wrap{padding:0 6px} nav button{padding:11px 9px;font-size:14px}
+  .next{grid-template-columns:1fr}.next .clock{font-size:32px}
+  .keys{grid-template-columns:1fr}
+  .beats li{grid-template-columns:1fr}
+  .fx li{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="id">
+    <div class="idrow"><h1>Cricket Brief HQ</h1><span class="pill" id="pill" role="status">Loading</span></div>
+    <p class="muted small" id="sub"></p>
+  </div>
+  <div class="acts">
+    <button class="main" id="refresh">Refresh Brief</button>
+    <button id="pick">Load local JSON</button>
+    <input type="file" id="file" accept=".json,application/json" hidden aria-label="Load local JSON">
+    <button id="schemaBtn">View Expected JSON Schema</button>
+  </div>
+</div></header>
+<nav><div class="wrap" role="tablist" aria-label="Views">
+  <button role="tab" id="t-merged" aria-controls="merged">Merged View</button>
+  <button role="tab" id="t-morning" aria-controls="morning">Morning Feed</button>
+  <button role="tab" id="t-evening" aria-controls="evening">Evening Feed</button>
+  <button role="tab" id="t-long" aria-controls="long">Long-Form &amp; Fixtures</button>
+</div></nav>
+<main class="wrap">
+  <section class="tab" role="tabpanel" id="merged" aria-labelledby="t-merged"></section>
+  <section class="tab" role="tabpanel" id="morning" aria-labelledby="t-morning" hidden></section>
+  <section class="tab" role="tabpanel" id="evening" aria-labelledby="t-evening" hidden></section>
+  <section class="tab" role="tabpanel" id="long" aria-labelledby="t-long" hidden></section>
+</main>
+<dialog id="schema" aria-labelledby="schemaH">
+  <div class="head"><h2 id="schemaH">Expected JSON schema</h2><div class="row"><button data-act="copy-schema">Copy</button><button data-act="close-schema">Close</button></div></div>
+  <pre id="schemaText"></pre>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="sample">{"schemaVersion":1,"date":"2026-12-29","headline":"2026 Men's Recap Trilogy, Part 1/3: T20Is","series":{"name":"India Men's 2026 Recap Trilogy","part":1,"total":3,"plan":[{"date":"2026-12-29","part":1,"title":"T20Is","status":"today","cta":"Follow for Part 2"},{"date":"2026-12-30","part":2,"title":"ODIs","status":"upcoming","cta":"Comment: Gill, Rohit or Kohli?"},{"date":"2026-12-31","part":3,"title":"Tests","status":"upcoming","cta":"Follow for BGT, Jan 21"}]},"weekly":{"weekStart":"2026-12-28","counts":{"reach":0,"authority":0,"evergreen":0},"targets":{"reach":3,"authority":3,"evergreen":1},"log":{}},"longFormMonth":{"month":"2026-12","published":0,"cap":2},"heroPick":{"title":"India's 2026 in T20Is: the record year with a 0-4 in it (Part 1/3)","category":"authority","why":"Opens the three-part recap while the year is ending, and all three weekly categories are still at zero.","durationSec":47,"hooks":{"contrarian":{"line":"India won a World Cup in 2026, and I still wouldn't call it a clean year.","frame1":"Champions. Then came 0-4."},"contrast":{"line":"Same team, same year: 255 in a World Cup final, and a 0-4 series loss to England.","frame1":"255 in final. Then 0-4."},"verdict":{"line":"29 wins in 43 T20Is. India's 2026 is a full-member record.","frame1":"29 wins. 43 games. Record."}},"beats":[{"time":"0-5s","label":"Hook","useHook":true,"vo":"India won a World Cup in 2026, and I still wouldn't call it a clean year.","visual":"Frame 1 text over a dark card. No logo, no intro."},{"time":"5-15s","label":"The peak","vo":"March 8, Ahmedabad. India make 255 for 5 in the World Cup final and beat New Zealand by 96 runs. Third title, crown defended, at home.","visual":"Scorecard: IND 255/5, NZ 159. Stamp: won by 96 runs."},{"time":"15-22s","label":"The names","vo":"Sanju Samson hits 89 off 46 and is Player of the Tournament. Jasprit Bumrah takes 4 for 15.","visual":"Two cutout cards: Samson 89 (46), Bumrah 4/15."},{"time":"22-30s","label":"The dip","vo":"In June, Shreyas Iyer takes over from Suryakumar Yadav. It starts rough: 0-2 against Ireland, 0-4 against England.","visual":"Captaincy card, then two series scorelines in red: 0-2, 0-4."},{"time":"30-38s","label":"The turn","vo":"Then it flips. Asian Games gold, beating Pakistan by 19 runs. 3-2 in New Zealand. 3-0 over Sri Lanka.","visual":"Three result tiles land one by one: GOLD, 3-2, 3-0."},{"time":"38-43s","label":"Verdict","vo":"Final count: 29 wins from 43. A full-member record.","visual":"Full-screen number: 29 / 43."},{"time":"43-47s","label":"CTA","vo":"Follow for Part 2: the ODIs.","visual":"Card: PART 2, ODIs, TOMORROW."}],"cta":{"type":"Follow","line":"Follow for Part 2: the ODIs."},"facts":["29 wins in 43 T20Is (full-member record)","T20 World Cup final, Mar 8, Ahmedabad: India 255/5 beat NZ 159 by 96 runs","Samson 89 (46) in the final, Player of the Tournament; Bumrah 4/15","Iyer took over from SKY in June: 0-2 v Ireland, 0-4 v England","Asian Games gold (beat Pakistan by 19 runs, Oct 3); 3-2 away in NZ; 3-0 v Sri Lanka"]},"board":[{"category":"reach","title":"Pick 1 from the final: Samson's 89 (46) or Bumrah's 4/15?","angle":"Two cards, one choice. Give your own verdict first, then hand it over.","tag":"[ANGLE]","cta":"Comment: Samson or Bumrah?"},{"category":"authority","title":"India's 2026 in T20Is: 29 wins in 43 (Part 1/3)","angle":"Peak, dip, turn. Title in March, 0-2 and 0-4 after the captaincy change, gold and two series wins to close.","tag":"","cta":"Follow for Part 2"},{"category":"evergreen","title":"Samson's World Cup: 97*, 89, 89","angle":"97* v West Indies, 89 v England, 89 (46) in the final. Player of the Tournament, told in three scorecards.","tag":"[ANGLE]","cta":"Share with a Samson fan"}],"backupTomorrow":{"title":"Part 2/3: India's 2026 in ODIs, from 89 all out to 406/2","category":"authority","cta":"Comment: Gill, Rohit or Kohli?"},"backupQueue":[{"date":"2026-12-30","category":"authority","title":"Part 2/3: ODIs. 89 all out v NZ, then 406/2 in 43.3 v WI","cta":"Comment: Gill, Rohit or Kohli?"},{"date":"2026-12-31","category":"authority","title":"Part 3/3: Tests. Five played, none lost","cta":"Follow for BGT, Jan 21"},{"date":"","category":"reach","title":"Pick 1 from the final: Samson's 89 (46) or Bumrah's 4/15?","cta":"Comment: Samson or Bumrah?"},{"date":"","category":"evergreen","title":"Samson's World Cup: 97*, 89, 89","cta":"Share with a Samson fan"}],"longFormGate":{"status":"pass","score":8,"slotId":"jan-1","title":"India vs Zimbabwe ODI Preview & Selection Audit","reason":"Upload target is Jan 1, two days before the 1st ODI. The 2026 ODI numbers carry 6-10 minutes. Full squads: [VERIFY]."},"morningFeed":{"date":"2026-12-29","authority":["India won 29 of 43 T20Is in 2026, a full-member record.","T20I leaders in 2026: Ishan Kishan 1,358 runs (1,960 in all T20s), Abhishek Sharma 1,209 at a strike rate of 204.91, Arshdeep Singh 43 wickets."],"evergreen":["Sanju Samson's World Cup: 97* v West Indies, 89 v England, 89 (46) in the final, Player of the Tournament."],"reachWatchlist":["Captaincy change: Shreyas Iyer took over from SKY in June, opened 0-2 v Ireland and 0-4 v England, then closed 3-2 in New Zealand and 3-0 v Sri Lanka."],"depthFlag":"India vs Zimbabwe ODI preview, 8/10. Upload target Jan 1."},"eveningFeed":{"date":"2026-12-29","reach":["Turning point of the year: after 0-2 and 0-4, Asian Games gold by beating Pakistan by 19 runs (Oct 3).","Debate: Samson's 89 (46) or Bumrah's 4/15 as the performance of the World Cup final."],"authority":["World Cup final, Mar 8, Ahmedabad: India 255/5, New Zealand 159, margin 96 runs."],"breaking":["India Men's 2026 season ended Dec 27 in Pune with a 3-0 T20I sweep of Sri Lanka."],"watchlist":["IND-W vs SA-W T20I, Dec 29: score and result [VERIFY]"],"depthFlag":""},"factBank":{"T20Is 2026":["29 wins in 43 T20Is (full-member record)","T20 World Cup final, Mar 8, Ahmedabad: India 255/5 beat NZ 159 by 96 runs. Third title, crown defended, won at home","Sanju Samson: 89 (46) in the final, 97* v WI, 89 v ENG, Player of the Tournament","Jasprit Bumrah 4/15 in the final","Shreyas Iyer took over from SKY in June: 0-2 v IRE, 0-4 v ENG","Asian Games gold, beating Pakistan by 19 runs (Oct 3)","3-2 away in NZ; 3-0 v SL","Ishan Kishan 1,358 T20I runs (1,960 in all T20s)","Abhishek Sharma 1,209 T20I runs at a strike rate of 204.91","Arshdeep Singh 43 wickets"],"ODIs 2026":["12 wins in 20 ODIs","Sep 30, Guwahati: WI 405/7, India 406/2 in 43.3 overs. Gill 223* off 133, Rohit 101 off 75","89 all out v NZ at Tauranga, lost by 244 runs; India still won the series 3-1","Shubman Gill 1,158 runs at 96.50; Rohit Sharma 954; Virat Kohli 892","Kohli's 57th ODI hundred v SL, Dec 19","Gurnoor Brar 27 wickets"],"Tests 2026":["5 Tests, unbeaten: 2 won, 3 drawn","AFG beaten by an innings and 300 runs. India 564/8d: Gill 126, KL Rahul 100, Sai Sudharsan 81","Manav Suthar 6/33 v AFG; 23 wickets in 6 innings","SL series 1-0: won at Galle by 165 runs; 503/9d at the SSC","NZ series 0-0. Wellington 720/9d: KL Rahul 136, Pant 128, Gill 98, Jaiswal 85, Padikkal 80, Jurel 78","Akash Deep five-for at Christchurch","Padikkal 488 runs, KL Rahul 458, Pant 400"]},"uploadSchedule":[{"id":"jan-1","month":"2027-01","label":"Jan Slot 1","type":"primary","targetStart":"2027-01-01","targetEnd":"2027-01-01","leadTime":"2 days before","liveLabel":"IND vs ZIM 1st ODI","liveAt":"2027-01-03T14:00:00+05:30","liveTimeKnown":true,"title":"India vs Zimbabwe ODI Preview & Selection Audit","published":false},{"id":"jan-swap","month":"2027-01","label":"Jan Optional Swap","type":"optional","targetStart":"2027-01-11","targetEnd":"2027-01-12","leadTime":"2-3 days before","liveLabel":"WPL 2027 opener","liveAt":"2027-01-14T19:30:00+05:30","liveTimeKnown":true,"title":"TATA WPL 2027 Team-by-Team Tactical Preview","published":false},{"id":"jan-2","month":"2027-01","label":"Jan Slot 2","type":"primary","targetStart":"2027-01-18","targetEnd":"2027-01-19","leadTime":"2-3 days before","liveLabel":"BGT 1st Test, Nagpur","liveAt":"2027-01-21T09:30:00+05:30","liveTimeKnown":true,"title":"Border-Gavaskar Trophy 2027 Preview: Batting, Spin & Nagpur Matchups","published":false},{"id":"janfeb-swap","month":"2027-01","label":"Jan/Feb Optional Swap","type":"optional","targetStart":"2027-01-26","targetEnd":"2027-01-27","leadTime":"2-3 days before","liveLabel":"BGT 2nd Test, Chennai","liveAt":"2027-01-29T09:30:00+05:30","liveTimeKnown":true,"title":"Test 1 Audit & Chepauk Conditions Preview","published":false},{"id":"feb-1","month":"2027-02","label":"Feb Slot 1","type":"primary","targetStart":"2027-02-08","targetEnd":"2027-02-09","leadTime":"2-3 days before","liveLabel":"BGT 3rd Test, Guwahati","liveAt":"2027-02-11T00:00:00+05:30","liveTimeKnown":false,"title":"BGT Mid-Series Tactical Audit & Guwahati Preview","published":false},{"id":"feb-2","month":"2027-02","label":"Feb Slot 2","type":"primary","targetStart":"2027-02-24","targetEnd":"2027-02-25","leadTime":"2-3 days before","liveLabel":"BGT 5th Test, Ahmedabad","liveAt":"2027-02-27T09:30:00+05:30","liveTimeKnown":true,"title":"BGT Finale Preview: Series Decider Angles & Ahmedabad Matchups","published":false},{"id":"mar-1","month":"2027-03","label":"Mar Slot 1","type":"primary","targetStart":"2027-03-06","targetEnd":"2027-03-08","leadTime":"3-5 days after BGT ends","liveLabel":"Day-100 Content Review (~Mar 9)","liveAt":"2027-03-09T00:00:00+05:30","liveTimeKnown":false,"liveIsReview":true,"title":"Full BGT Review & 2027 WTC Lessons","published":false},{"id":"mar-2","month":"2027-03","label":"Mar Slot 2","type":"primary","targetStart":"2027-03-24","targetEnd":"2027-03-25","leadTime":"2-3 days before","liveLabel":"IPL 2027 scheduled opener","liveAt":"2027-03-27T00:00:00+05:30","liveTimeKnown":false,"title":"IPL 2027 Full Preview: Squad Weaknesses & Title Contenders","published":false}],"fixtures":[{"start":"2026-12-29","end":"2026-12-30","time":"","title":"IND-W vs SA-W T20Is","venue":"","kind":"match","verify":"Scores, venue and start time","note":""},{"start":"2027-01-03","end":"2027-01-03","time":"2:00 PM IST","title":"IND vs ZIM, 1st ODI","venue":"Eden Gardens, Kolkata","kind":"match","verify":"","note":"Ends ~9:30 PM IST. Use the next morning's completed result."},{"start":"2027-01-06","end":"2027-01-06","time":"2:00 PM IST","title":"IND vs ZIM, 2nd ODI","venue":"Rajiv Gandhi Intl Stadium, Hyderabad","kind":"match","verify":"","note":"Ends ~9:30 PM IST. Use the next morning's completed result."},{"start":"2027-01-09","end":"2027-01-09","time":"2:00 PM IST","title":"IND vs ZIM, 3rd ODI","venue":"Wankhede Stadium, Mumbai","kind":"match","verify":"","note":"Squad note: Shreyas Iyer (c), Ishan Kishan (vc/wk); Sikandar Raza (c, ZIM). Ends ~9:30 PM IST."},{"start":"2027-01-14","end":"2027-02-07","time":"7:30 PM IST opener","title":"TATA WPL 2027, opener RCB vs MI","venue":"Vadodara","kind":"match","verify":"","note":"Season runs Jan 14 to Feb 7."},{"start":"2027-01-21","end":"2027-01-25","time":"9:30 AM IST","title":"IND vs AUS, 1st Test (BGT)","venue":"VCA Stadium, Jamtha, Nagpur","kind":"match","verify":"","note":""},{"start":"2027-01-29","end":"2027-02-02","time":"9:30 AM IST","title":"IND vs AUS, 2nd Test (BGT)","venue":"M. A. Chidambaram Stadium, Chennai","kind":"match","verify":"","note":""},{"start":"2027-02-07","end":"2027-02-07","time":"7:30 PM IST","title":"TATA WPL 2027 Final","venue":"Wankhede Stadium, Mumbai","kind":"match","verify":"","note":""},{"start":"2027-02-11","end":"2027-02-15","time":"","title":"IND vs AUS, 3rd Test (BGT)","venue":"Barsapara (ACA) Stadium, Guwahati","kind":"match","verify":"Start time","note":""},{"start":"2027-02-19","end":"2027-02-23","time":"9:30 AM IST","title":"IND vs AUS, 4th Test (BGT)","venue":"JSCA Intl Stadium Complex, Ranchi","kind":"match","verify":"","note":""},{"start":"2027-02-27","end":"2027-03-03","time":"9:30 AM IST","title":"IND vs AUS, 5th Test (BGT)","venue":"Narendra Modi Stadium, Ahmedabad","kind":"match","verify":"","note":""},{"start":"2027-03-09","end":"2027-03-09","time":"","title":"Day-100 Content Review","venue":"","kind":"milestone","verify":"","note":"Approximate date (~Mar 9)."},{"start":"2027-03-27","end":"2027-03-27","time":"","title":"IPL 2027 scheduled opener","venue":"","kind":"match","verify":"Teams, venue and start time","note":""},{"start":"2027-04-07","end":"2027-04-07","time":"","title":"Ugadi Sprint Renewal","venue":"","kind":"milestone","verify":"","note":""}]}</script>
+<script>
+'use strict';
+const SAMPLE = JSON.parse(document.getElementById('sample').textContent);
+const SCHEMA = `{
+  "schemaVersion": 1,
+  "date": "YYYY-MM-DD",                  // IST, required
+  "headline": "string",
+  "series": null | { "name", "part", "total",
+    "plan": [{ "date", "part", "title", "status", "cta" }] },
+  "weekly": {
+    "weekStart": "YYYY-MM-DD",           // a Monday
+    "counts":  { "reach": 0, "authority": 0, "evergreen": 0 },
+    "targets": { "reach": 3, "authority": 3, "evergreen": 1 },
+    "log": { "YYYY-MM-DD": "reach | authority | evergreen" }
+  },
+  "longFormMonth": { "month": "YYYY-MM", "published": 0, "cap": 2 },
+  "heroPick": {                          // required
+    "title", "category", "why", "durationSec": 35-50,
+    "hooks": {
+      "contrarian": { "line", "frame1": "3-6 words" },
+      "contrast":   { "line", "frame1" },
+      "verdict":    { "line", "frame1" }
+    },
+    "beats": [{ "time", "label", "vo", "visual",
+                "useHook": true }],      // first beat only
+    "cta": { "type": "Comment | Share | Save | Follow", "line" },
+    "facts": ["string"]
+  },
+  "board": [{ "category", "title", "angle", "tag": "" | "[ANGLE]", "cta" }],
+  "backupTomorrow": { "title", "category", "cta" },
+  "backupQueue": [{ "date": "YYYY-MM-DD" | "", "category", "title", "cta" }],
+  "longFormGate": { "status": "pass" | "none", "score": 8-10 | null,
+                    "slotId", "title", "reason" },
+  "morningFeed": { "date", "authority": [], "evergreen": [],
+                   "reachWatchlist": [], "depthFlag": "" },
+  "eveningFeed": { "date", "reach": [], "authority": [], "breaking": [],
+                   "watchlist": [], "depthFlag": "" },
+  "factBank": { "Group name": ["string"] },
+  "uploadSchedule": [{
+    "id", "month": "YYYY-MM", "label", "type": "primary" | "optional",
+    "targetStart": "YYYY-MM-DD", "targetEnd": "YYYY-MM-DD", "leadTime",
+    "liveLabel", "liveAt": "YYYY-MM-DDTHH:MM:SS+05:30",
+    "liveTimeKnown": true, "liveIsReview": false,
+    "title", "published": false }],
+  "fixtures": [{ "start", "end", "time", "title", "venue",
+                 "kind": "match" | "milestone",
+                 "verify": "what is unconfirmed, or empty", "note" }]
+}`;
+const CATS = { reach:'Reach & Debate', authority:'Authority & Serialized Insight', evergreen:'Evergreen & Nostalgia' };
+const KEYS = Object.keys(CATS);
+const HOOKS = { contrarian:'Contrarian', contrast:'Contrast', verdict:'Direct Verdict' };
+const STEPS = ['Script locked, every [VERIFY] cleared','Voiceover recorded','Stat cards and thumbnail made','Edit and captions done','Uploaded, 3 spin-off Reels queued'];
+const TABS = ['merged','morning','evening','long'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = x => Array.isArray(x) ? x : [];
+// Escape, then turn [VERIFY] / [ANGLE] into badges
+const rich = s => esc(s).replace(/\[VERIFY\]/g,'<span class="badge verify">[VERIFY]</span>').replace(/\[ANGLE\]/g,'<span class="badge">[ANGLE]</span>');
+
+/* ---------- IST dates ---------- */
+const DAY = 864e5;
+const istToday = () => new Date(Date.now() + 198e5).toISOString().slice(0,10);
+const utc = d => new Date(d + 'T00:00:00Z');
+const monday = d => { const t = utc(d); return new Date(t - ((t.getUTCDay()+6)%7)*DAY).toISOString().slice(0,10); };
+const fmt = (d,o) => utc(d).toLocaleDateString('en-US',{timeZone:'UTC',...o});
+const long = d => fmt(d,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const short = d => fmt(d,{month:'short',day:'numeric'});
+const range = (a,b,f=long) => a===b ? f(a) : f===short ? `${short(a)} to ${short(b)}` : `${fmt(a,{weekday:'short',month:'short',day:'numeric'})} to ${long(b)}`;
+const monthName = m => fmt(m+'-01',{month:'short',year:'numeric'});
+const liveText = s => long(s.liveAt.slice(0,10)) + (s.liveIsReview ? ' (approx.)' : s.liveTimeKnown ? ', ' + clock12(s.liveAt.slice(11,16)) + ' IST' : ', time [VERIFY]');
+const clock12 = t => { let [h,m] = t.split(':').map(Number); return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`; };
+function dur(ms, secs){
+  const s = Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), p=n=>String(n).padStart(2,'0');
+  return `${d}d ${p(h)}h ${p(m)}m` + (secs ? ` ${p(s%60)}s` : '');
+}
+
+/* ---------- state (localStorage) ---------- */
+const STORE = 'cricketBriefHQ.v1';
+let S = { week:null, log:{}, checks:{}, pub:{}, sig:'', ui:{tab:'merged',view:'cards',filter:'all',hook:'contrarian'} };
+try { const o = JSON.parse(localStorage.getItem(STORE)); if (o) S = {...S, ...o, ui:{...S.ui, ...o.ui}}; } catch(e){}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} };
+let D = SAMPLE, mode = 'loading', modeNote = '', frameEdit = {};
+
+const zero = () => ({reach:0,authority:0,evergreen:0});
+function syncWeek(){
+  const wk = monday(istToday());
+  if (!S.week || S.week.start !== wk) { S.week = {start:wk, counts:zero()}; S.sig = ''; }
+  const w = D.weekly || {};
+  // Take tracker counts when they are for this week and have changed since last seen.
+  const sig = JSON.stringify([w.weekStart, w.counts, w.log]);
+  if (w.weekStart === wk && sig !== S.sig) {
+    KEYS.forEach(k => S.week.counts[k] = Math.max(S.week.counts[k], +(w.counts||{})[k] || 0));
+    Object.entries(w.log||{}).forEach(([d,c]) => { if (CATS[c]) S.log[d] = c; });
+    S.sig = sig;
+  }
+  save();
+}
+const isPub = s => S.pub[s.id] ?? !!s.published;
+const cap = () => D.longFormMonth?.cap || 2;
+function monthCount(m){
+  const n = arr(D.uploadSchedule).filter(s => s.month===m && isPub(s)).length;
+  return Math.max(n, D.longFormMonth?.month===m ? +D.longFormMonth.published||0 : 0);
+}
+function slotState(s){
+  const now = Date.now(), open = Date.parse(s.targetStart+'T00:00:00+05:30'), close = Date.parse(s.targetEnd+'T23:59:59+05:30'), live = Date.parse(s.liveAt);
+  if (isPub(s)) return {k:'pub', label:'Published'};
+  if (now < open) return {k:'soon', label:'Upload day in', to:open};
+  if (now <= close) return {k:'open', label:'Upload window closes in', to:close};
+  if (now < live) return {k:'late', label:`Overdue. ${s.liveIsReview?'Review':'Series'} in`, to:live};
+  return {k:'gone', label:'Event started, window missed'};
+}
+const cd = (st, secs) => st.to ? `<span class="clock" data-to="${st.to}" ${secs?'data-secs':''}>${dur(st.to-Date.now(),secs)}</span>` : '';
+
+/* ---------- copy ---------- */
+let toastT;
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
+async function copy(text){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){
+    const a = document.createElement('textarea'), back = document.activeElement;
+    a.value = text; a.style.cssText = 'position:fixed;top:0;opacity:0';
+    ($('schema').open ? $('schema') : document.body).append(a); a.select();
+    try { ok = document.execCommand('copy'); } catch(e2){}
+    a.remove(); back?.focus?.();
+  }
+  toast(ok ? 'Copied' : 'Copy failed. Select the text and copy it by hand.');
+}
+const clips = [];
+const copyBtn = (text, label='Copy', aria='') => `<button data-act="copy" data-i="${clips.push(text)-1}" ${aria?`aria-label="${esc(aria)}"`:''}>${label}</button>`;
+const cat = k => `<span class="cat c-${KEYS.includes(k)?k:'reach'}"><i></i>${esc(CATS[k]||k)}</span>`;
+
+/* ---------- hero helpers ---------- */
+const hook = () => D.heroPick.hooks?.[S.ui.hook] || {line:'',frame1:''};
+const frame = () => frameEdit[S.ui.hook] ?? hook().frame1;
+const nb = s => s.replace(/(\d)-(\d)/g,'$1\u2011$2'); // keep scorelines like 0-4 on one line
+const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+const beatVo = b => b.useHook ? hook().line : b.vo;
+function scriptText(){
+  const h = D.heroPick;
+  return [h.title, `Category: ${CATS[h.category]||h.category} | ${h.durationSec}s`, `Hook: ${HOOKS[S.ui.hook]}`, `Frame 1 text: ${frame()}`, '',
+    ...arr(h.beats).map(b => `[${b.time}] ${b.label}\nVO: ${beatVo(b)}\nVisual: ${b.visual}\n`), `CTA (${h.cta?.type}): ${h.cta?.line}`].join('\n');
+}
+function uploadBrief(s){
+  const ch = S.checks[s.id]||[];
+  return [`LONG-FORM UPLOAD BRIEF: ${s.label} (${s.type==='primary'?'Primary':'Optional Swap, replaces a primary slot'})`, `Topic: ${s.title}`,
+    `Target upload: ${range(s.targetStart,s.targetEnd)} (IST)`, `Lead time: ${s.leadTime}`, `Live event: ${s.liveLabel}, ${liveText(s)}`,
+    'Length: 6-10 minutes. Fallback: 8-10 slide carousel or 90-179s deep-dive Reel', '', 'Prep:', ...STEPS.map((t,i)=>`[${ch[i]?'x':' '}] ${t}`), '',
+    'Facts: use only the brief or tracker. Mark anything missing [VERIFY].'].join('\n');
+}
+
+/* ---------- render ---------- */
+function nextBanner(){
+  const s = arr(D.uploadSchedule).filter(x => x.type==='primary' && !['pub','gone'].includes(slotState(x).k)).sort((a,b)=>a.targetStart.localeCompare(b.targetStart))[0];
+  if (!s) return `<div class="card"><h2>No primary long-form slots left on the schedule</h2></div>`;
+  const st = slotState(s);
+  return `<div class="card next"><div>
+    <p class="small muted">Next long-form upload: ${esc(s.label)} ${st.k==='late'?'<span class="badge crit">Overdue</span>':''}</p>
+    <h2>${esc(s.title)}</h2>
+    <div class="facts"><span>Upload <b>${range(s.targetStart,s.targetEnd)}</b></span><span>Lead time <b>${esc(s.leadTime)}</b></span><span>${esc(s.liveLabel)} <b>${rich(liveText(s))}</b></span></div>
+  </div><div><span class="small muted">${st.label} (IST)</span>${cd(st,true)}<div class="row" style="margin-top:8px">${copyBtn(uploadBrief(s),'Copy Upload Brief')}</div></div></div>`;
+}
+function balance(){
+  const c = S.week.counts, t = {...{reach:3,authority:3,evergreen:1}, ...D.weekly?.targets}, tot = KEYS.reduce((a,k)=>a+c[k],0), share = {reach:.4,authority:.4,evergreen:.2};
+  const gap = tot ? KEYS.slice().sort((a,b)=>(share[b]-c[b]/tot)-(share[a]-c[a]/tot))[0] : null;
+  const today = istToday(), lg = S.log[today];
+  return `<div class="card"><div class="head"><h2>Weekly balance, week of ${short(S.week.start)}</h2><span class="small muted">${gap?`Biggest gap: <b style="color:var(--ink)">${esc(CATS[gap])}</b>`:'Nothing logged yet, so any category is open'}</span></div>
+  <div class="barlab"><span>${tot} Reel${tot===1?'':'s'} logged</span><span>Thin bar: 40/40/20 target</span></div>
+  <div class="bar" role="img" aria-label="${KEYS.map(k=>`${CATS[k]} ${c[k]}`).join(', ')}">${KEYS.filter(k=>c[k]).map(k=>`<span class="c-${k}" style="flex:${c[k]}" title="${esc(CATS[k])}: ${c[k]} (${Math.round(c[k]/tot*100)}%)"></span>`).join('')}</div>
+  <div class="bar target" aria-hidden="true">${KEYS.map(k=>`<span class="c-${k}" style="flex:${share[k]}"></span>`).join('')}</div>
+  <div class="keys">${KEYS.map(k=>`<div class="key c-${k}"><i></i><span>${esc(CATS[k])}</span><span class="n">${c[k]} / ${t[k]}</span><button data-act="dec" data-k="${k}" aria-label="Remove one ${esc(CATS[k])}" ${c[k]?'':'disabled'}>&minus;</button><button data-act="inc" data-k="${k}" aria-label="Add one ${esc(CATS[k])}">+</button></div>`).join('')}</div>
+  <div class="log row"><span class="small">${lg?'Posted today:':'Posted today? Log it:'}</span><div class="seg">${KEYS.map(k=>`<button data-act="log" data-k="${k}" aria-pressed="${lg===k}">${lg===k?'&#10003; ':''}${esc(CATS[k].split(' ')[0])}</button>`).join('')}</div>${lg?'<span class="small muted">Click again to undo</span>':''}</div></div>`;
+}
+function hero(){
+  const h = D.heroPick, n = words(frame());
+  return `<div class="card hero"><div class="frame"><div class="phone" role="img" aria-label="Frame 1 preview"><p id="phoneText">${esc(nb(frame()))}</p></div>
+    <div><label for="frameIn">Frame 1 text <span id="wc">(${n} words${n<3||n>6?', aim for 3-6':''})</span></label><input type="text" id="frameIn" value="${esc(frame())}" maxlength="60"></div></div>
+  <div><div class="row"><span class="badge ok">#1 Pick today</span>${cat(h.category)}<span class="small muted">${esc(h.durationSec)}s</span></div>
+    <h2 class="t">${rich(h.title)}</h2><p class="muted small">${rich(h.why)}</p>
+    <div class="seg" role="tablist" aria-label="Hook options" style="margin-top:16px">${Object.keys(HOOKS).map(k=>`<button role="tab" data-act="hook" data-k="${k}" aria-selected="${S.ui.hook===k}">${HOOKS[k]}</button>`).join('')}</div>
+    <p class="hookline">&ldquo;${rich(hook().line)}&rdquo;</p>
+    <ol class="beats">${arr(h.beats).map(b=>`<li><span class="tm">${esc(b.time)}</span><div><b>${esc(b.label)}.</b> ${rich(beatVo(b))}<p class="vis">Visual: ${rich(b.visual)}</p></div></li>`).join('')}</ol>
+    <div class="cta"><strong>CTA: ${esc(h.cta?.type)}</strong><span>${rich(h.cta?.line)}</span></div>
+    <div class="row" style="margin-top:16px"><button class="main" data-act="copy-script">Copy script</button><button data-act="copy-hook">Copy hook</button><button data-act="copy-frame">Copy Frame 1 text</button></div>
+    ${arr(h.facts).length?`<details style="margin-top:10px"><summary>Facts used (${h.facts.length})</summary><ul class="plain small">${h.facts.map(f=>`<li>${rich(f)}</li>`).join('')}</ul></details>`:''}
+  </div></div>`;
+}
+function merged(){
+  const g = D.longFormGate||{}, bt = D.backupTomorrow, today = istToday();
+  const up = arr(D.fixtures).filter(f=>f.end>=today).slice(0,4);
+  const ser = D.series;
+  return nextBanner()+balance()+hero()+
+  `<div><div class="head"><h2>Idea board</h2></div><div class="cols3">${arr(D.board).map(b=>`<div class="card idea"><div class="row">${cat(b.category)}${rich(b.tag)}</div><h3>${rich(b.title)}</h3><p class="small muted">${rich(b.angle)}</p><div class="foot"><span>${rich(b.cta)}</span>${copyBtn(`${b.title} ${b.tag||''}\n${b.angle}\nCTA: ${b.cta}`,'Copy','Copy idea: '+b.title)}</div></div>`).join('')}</div></div>
+  <div class="cols2"><div class="card"><div class="head"><h2>Backup queue</h2></div>
+    ${bt?`<p class="small" style="margin-bottom:14px"><b>Backup for tomorrow:</b> ${rich(bt.title)}</p>`:''}
+    <ul class="items">${arr(D.backupQueue).map(q=>`<li><div><h3>${rich(q.title)}</h3><p class="small muted">${q.date?short(q.date)+'. ':''}${esc(CATS[q.category]||'')}. ${rich(q.cta)}</p></div>${copyBtn(`${q.title}\nCTA: ${q.cta}`,'Copy','Copy backup: '+q.title)}</li>`).join('')||'<li class="muted">Queue is empty</li>'}</ul></div>
+  <div style="display:grid;gap:16px"><div class="card"><div class="head"><h2>Long-Form Gate</h2>${g.status==='pass'?`<span class="badge ok">${esc(g.score)}/10, passes</span>`:'<span class="badge">8+ needed</span>'}</div>
+    ${g.status==='pass'?`<h3>${rich(g.title)}</h3><p class="small muted" style="margin:6px 0 12px">${rich(g.reason)}</p>${copyBtn(`${g.title} (${g.score}/10)\n${g.reason}`)}`:'<p class="muted">None today</p>'}</div>
+    ${ser?`<div class="card"><div class="head"><h2>${esc(ser.name)}</h2><span class="small muted">Part ${esc(ser.part)} of ${esc(ser.total)}</span></div><ul class="items">${arr(ser.plan).map(p=>`<li><div><h3>Part ${esc(p.part)}: ${rich(p.title)}</h3><p class="small muted">${rich(p.cta)}</p></div><span class="small muted">${short(p.date)}</span></li>`).join('')}</ul></div>`:''}</div></div>
+  <div class="card"><div class="head"><h2>Upcoming fixtures</h2><button data-act="goto-long">Full timeline</button></div><div class="strip">${up.map(f=>`<div><div class="d">${range(f.start,f.end,short)}</div><h3>${esc(f.title)}</h3><p class="small muted">${[f.venue,f.time].filter(Boolean).map(esc).join(', ')}</p>${f.verify?`<span class="badge verify">[VERIFY]</span>`:''}</div>`).join('')||'<p class="muted">None listed</p>'}</div></div>`;
+}
+function feed(title, f, groups){
+  f = f||{};
+  const all = groups.flatMap(([l,k])=>arr(f[k]).map(x=>`- ${l}: ${x}`)).concat(f.depthFlag?[`- Long-Form Depth Flag: ${f.depthFlag}`]:[]);
+  return `<div class="head"><h2>${title}${f.date?', '+long(f.date):''}</h2>${copyBtn(`## CONTENT FEED: ${title.split(' ')[0].toUpperCase()} (${f.date||''}, IST)\n${all.join('\n')}`,'Copy whole feed')}</div>
+  <div class="cols2">${groups.map(([l,k])=>`<div class="card"><div class="head"><h2>${l}</h2></div><ul class="items">${arr(f[k]).map(x=>`<li><div>${rich(x)}</div>${copyBtn(x,'Copy','Copy item')}</li>`).join('')||'<li class="muted">None today</li>'}</ul></div>`).join('')}</div>
+  <div class="card"><div class="head" style="margin-bottom:6px"><h2>Long-Form Depth Flag</h2></div><p class="${f.depthFlag?'':'muted'}">${f.depthFlag?rich(f.depthFlag):'None today'}</p></div>`;
+}
+const bank = () => { const b = Object.entries(D.factBank||{}); return b.length ? `<div class="card"><div class="head" style="margin-bottom:4px"><h2>Verified fact bank</h2></div>${b.map(([k,v])=>`<details><summary>${esc(k)} (${arr(v).length})</summary><ul class="plain small">${arr(v).map(x=>`<li>${rich(x)}</li>`).join('')}</ul><div style="margin:8px 0">${copyBtn(arr(v).map(x=>'- '+x).join('\n'),'Copy facts','Copy '+k+' facts')}</div></details>`).join('')}</div>` : ''; };
+const pubBtn = s => `<button data-act="pub" data-id="${esc(s.id)}" aria-pressed="${isPub(s)}">${isPub(s)?'&#10003; Published':'Mark published'}</button>`;
+function longTab(){
+  const all = arr(D.uploadSchedule), months = [...new Set(all.map(s=>s.month))], cur = istToday().slice(0,7);
+  const fl = [['all','All'],['primary','Primary'],['optional','Optional Swap'],...months.map(m=>[m,fmt(m+'-01',{month:'short'})])];
+  const list = all.filter(s => S.ui.filter==='all' || s.type===S.ui.filter || s.month===S.ui.filter);
+  const caps = [...new Set([cur,...months])].sort().filter(m=>m>=cur||months.includes(m)), over = caps.filter(m=>monthCount(m)>cap());
+  const kind = s => s.type==='primary'?'<span class="badge ok">Primary</span>':'<span class="badge">Optional Swap</span>';
+  const cards = `<div class="slots">${list.map(s=>{const st=slotState(s),ch=S.checks[s.id]||[];return `<div class="card slot ${st.k==='pub'?'pub':''}"><div class="row">${kind(s)}<span class="small muted">${esc(s.label)}</span></div>
+    <h2>${esc(s.title)}</h2>
+    <div><span class="small muted">${st.label}${st.to?' (IST)':''}</span><br>${cd(st)}</div>
+    <p class="small muted">Upload <b style="color:var(--ink)">${range(s.targetStart,s.targetEnd)}</b>, ${esc(s.leadTime)}<br>${esc(s.liveLabel)}: ${rich(liveText(s))}</p>
+    <div class="checks" role="group" aria-label="Prep checklist for ${esc(s.label)}"><span class="small muted" data-done="${esc(s.id)}">Prep: ${ch.filter(Boolean).length} of 5 done</span>${STEPS.map((t,i)=>`<label><input type="checkbox" data-id="${esc(s.id)}" data-step="${i}" ${ch[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>
+    <div class="row" style="margin-top:auto"><button data-act="copy-upload" data-id="${esc(s.id)}">Copy Upload Brief</button>${pubBtn(s)}</div></div>`}).join('')}</div>`;
+  const table = `<div class="card scroll" tabindex="0" role="region" aria-label="Upload schedule table"><table><thead><tr><th>Slot</th><th>Topic</th><th>Upload</th><th>Live event</th><th>Countdown</th><th>Prep</th><th></th></tr></thead><tbody>${list.map(s=>{const st=slotState(s);return `<tr><td>${esc(s.label)}</td><td>${esc(s.title)}</td><td>${range(s.targetStart,s.targetEnd,short)}</td><td>${esc(s.liveLabel)}<br><span class="muted">${rich(liveText(s))}</span></td><td><span class="muted">${st.label}</span><br>${cd(st)}</td><td>${(S.checks[s.id]||[]).filter(Boolean).length}/5</td><td><div class="row" style="flex-wrap:nowrap"><button data-act="copy-upload" data-id="${esc(s.id)}">Copy Upload Brief</button>${pubBtn(s)}</div></td></tr>`}).join('')}</tbody></table></div>`;
+  const today = istToday();
+  return `<div><div class="head"><h2>Pre-series long-form uploads</h2><div class="seg" role="group" aria-label="Layout">${[['cards','Cards'],['table','Compact Table']].map(([k,l])=>`<button data-act="view" data-k="${k}" aria-pressed="${S.ui.view===k}">${l}</button>`).join('')}</div></div>
+    <div class="caps">${caps.map(m=>`<span>${monthName(m)} <b>${monthCount(m)} / ${cap()}</b></span>`).join('')}</div>
+    ${over.length?`<p class="notice" role="alert" style="margin-top:12px">Over the cap in ${over.map(monthName).join(', ')}. An Optional Swap should replace a primary slot, not add a third video.</p>`:''}
+    <div class="seg" role="group" aria-label="Filter slots" style="margin:14px 0 16px">${fl.map(([k,l])=>`<button data-act="filter" data-k="${k}" aria-pressed="${S.ui.filter===k}">${l}</button>`).join('')}</div>
+    ${list.length?(S.ui.view==='table'?table:cards):'<p class="muted">No slots match this filter.</p>'}</div>
+  <div class="card"><div class="head"><h2>Fixture timeline</h2>${copyBtn(arr(D.fixtures).map(f=>`${range(f.start,f.end)}: ${[f.title,f.venue,f.time].filter(Boolean).join(', ')}${f.verify?` (${f.verify}: [VERIFY])`:''}`).join('\n'),'Copy fixtures')}</div>
+  <ul class="fx">${arr(D.fixtures).map(f=>{const past=f.end<today,now=f.start<=today&&!past;return `<li class="${past?'past':''}"><div class="d">${range(f.start,f.end,short)}</div><div><h3>${esc(f.title)}</h3><p class="small ${past?'':'muted'}">${[f.venue,f.time].filter(Boolean).map(esc).join(', ')}</p>${f.note?`<p class="small ${past?'':'muted'}">${rich(f.note)}</p>`:''}${f.verify?`<p class="small">${esc(f.verify)}: <span class="badge verify">[VERIFY]</span></p>`:''}</div><div>${past?'<span class="badge">Past</span>':now?'<span class="badge ok">On now</span>':f.kind==='milestone'?'<span class="badge">Milestone</span>':''}</div></li>`}).join('')}</ul></div>`;
+}
+function render(){
+  clips.length = 0;
+  syncWeek();
+  const today = istToday(), age = Math.round((utc(today)-utc(D.date))/DAY);
+  $('pill').className = 'pill' + (mode==='live'?' live':'');
+  $('pill').textContent = mode==='live'?'Live JSON':mode==='file'?'Local file':mode==='loading'?'Loading':'Preview Mode (sample data)';
+  $('sub').textContent = `Brief for ${long(D.date)}${D.headline?'. '+D.headline:''}${modeNote?'. '+modeNote:''}`;
+  $('merged').innerHTML = (age>0?`<div class="notice">This brief is ${age} day${age===1?'':'s'} old. Run /brief, push, then Refresh Brief.</div>`:'') + merged();
+  $('morning').innerHTML = feed('Morning feed', D.morningFeed, [['Authority & Stats','authority'],['Evergreen','evergreen'],['Reach Watchlist','reachWatchlist']]) + bank();
+  $('evening').innerHTML = feed('Evening feed', D.eveningFeed, [['Reach & Debate Triggers','reach'],['Authority & Data Proof','authority'],['Breaking Delta','breaking'],['Watchlist','watchlist']]);
+  $('long').innerHTML = longTab();
+  showTab(S.ui.tab);
+}
+function showTab(t){
+  if (!TABS.includes(t)) t='merged';
+  S.ui.tab = t; save();
+  TABS.forEach(x=>{ $(x).hidden = x!==t; const b=$('t-'+x); b.setAttribute('aria-selected',x===t); b.tabIndex = x===t?0:-1; });
+}
+// Re-render without losing keyboard focus
+function rerender(){
+  const a = document.activeElement, d = a?.dataset, sel = d?.act && `[data-act="${d.act}"]${d.k?`[data-k="${d.k}"]`:''}${d.id?`[data-id="${CSS.escape(d.id)}"]`:''}`, tab = $(S.ui.tab);
+  render();
+  if (sel) tab.querySelector(sel)?.focus({preventScroll:true});
+}
+
+/* ---------- data ---------- */
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+function check(j){
+  if (!j || typeof j!=='object') throw Error('not a JSON object');
+  if (!DATE.test(j.date) || isNaN(utc(j.date))) throw Error('"date" must be YYYY-MM-DD');
+  if (!j.heroPick?.hooks) throw Error('"heroPick" with "hooks" is missing');
+  // Schedule and fixtures rarely change, so fall back to the built-in copy if left out.
+  for (const k of ['uploadSchedule','fixtures']) if (!Array.isArray(j[k])) j[k] = SAMPLE[k];
+  if (j.uploadSchedule.some(s=>!s.id||!DATE.test(s.targetStart)||!DATE.test(s.targetEnd)||!/^\d{4}-\d{2}$/.test(s.month)||isNaN(Date.parse(s.liveAt)))) throw Error('an uploadSchedule row has a bad date');
+  if (j.fixtures.some(f=>!DATE.test(f.start)||!DATE.test(f.end))) throw Error('a fixtures row has a bad date');
+  return j;
+}
+function use(j, m, note=''){
+  const old = [D, mode, modeNote];
+  D = j; mode = m; modeNote = note; frameEdit = {};
+  try { render(); } catch(e) { [D, mode, modeNote] = old; render(); throw Error('unexpected structure, see the schema'); }
+}
+async function load(manual){
+  $('refresh').disabled = true;
+  let err;
+  try {
+    const r = await fetch(`./data/today.json?t=${Date.now()}`, {cache:'no-store'});
+    if (!r.ok) throw Error(`data/today.json returned ${r.status}`);
+    let j; try { j = await r.json(); } catch(e) { throw Error('data/today.json is not valid JSON'); }
+    use(check(j), 'live');
+    if (manual) toast('Brief refreshed');
+  } catch(e) { err = location.protocol==='file:' ? 'opened as a local file' : e.message; }
+  if (err) {
+    if (mode==='live' || mode==='file') toast(`Could not refresh: ${err}. Keeping the current brief.`);
+    else { use(SAMPLE, 'preview', 'Live data not loaded: '+err); if (manual) toast('Still in Preview Mode'); }
+  }
+  $('refresh').disabled = false;
+}
+
+/* ---------- events ---------- */
+$('refresh').onclick = () => load(true);
+$('pick').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try { use(check(JSON.parse(await f.text())), 'file', f.name); toast('Loaded '+f.name); }
+  catch(x) { toast('Could not load file: '+x.message); }
+};
+$('schemaText').textContent = SCHEMA;
+$('schemaBtn').onclick = () => $('schema').showModal();
+$('schema').onclick = e => { if (e.target===$('schema')) $('schema').close(); };
+TABS.forEach((t,i)=>{
+  const b = $('t-'+t);
+  b.onclick = () => showTab(t);
+  b.onkeydown = e => { const d = {ArrowRight:1,ArrowLeft:-1}[e.key]; if (d) { const n = TABS[(i+d+TABS.length)%TABS.length]; showTab(n); $('t-'+n).focus(); } };
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const {act,k,id,i} = b.dataset, slot = id && arr(D.uploadSchedule).find(s=>s.id===id);
+  const c = S.week.counts;
+  switch(act){
+    case 'copy': return copy(clips[i]);
+    case 'copy-script': return copy(scriptText());
+    case 'copy-hook': return copy(hook().line);
+    case 'copy-frame': return copy(frame());
+    case 'copy-schema': return copy(SCHEMA);
+    case 'copy-upload': return copy(uploadBrief(slot));
+    case 'close-schema': return $('schema').close();
+    case 'goto-long': showTab('long'); return scrollTo(0,0);
+    case 'hook': S.ui.hook = k; break;
+    case 'view': S.ui.view = k; break;
+    case 'filter': S.ui.filter = k; break;
+    case 'inc': syncWeek(); S.week.counts[k]++; break;
+    case 'dec': c[k] = Math.max(0,c[k]-1); break;
+    case 'log': {
+      syncWeek(); // handles a tab left open across midnight or a new week
+      const t = istToday(), was = S.log[t], w = S.week.counts;
+      if (was) { w[was] = Math.max(0,w[was]-1); delete S.log[t]; }
+      if (was !== k) { w[k]++; S.log[t] = k; }
+      break; }
+    case 'pub': S.pub[id] = !isPub(slot); break;
+    default: return;
+  }
+  save(); rerender();
+});
+document.addEventListener('change', e => {
+  const {id,step} = e.target.dataset; if (step===undefined) return;
+  const ch = S.checks[id] = S.checks[id] || [false,false,false,false,false];
+  ch[step] = e.target.checked; save();
+  rerenderCount(id, ch);
+});
+function rerenderCount(id, ch){ const el = document.querySelector(`[data-done="${CSS.escape(id)}"]`); if (el) el.textContent = `Prep: ${ch.filter(Boolean).length} of 5 done`; }
+document.addEventListener('input', e => {
+  if (e.target.id!=='frameIn') return;
+  frameEdit[S.ui.hook] = e.target.value; $('phoneText').textContent = nb(e.target.value);
+  const n = words(e.target.value); $('wc').textContent = `(${n} word${n===1?'':'s'}${n<3||n>6?', aim for 3-6':''})`;
+});
+let day = istToday();
+setInterval(() => {
+  let roll = istToday() !== day;
+  document.querySelectorAll('[data-to]').forEach(el => { const ms = el.dataset.to-Date.now(); if (ms<=0) roll = true; el.textContent = dur(ms, 'secs' in el.dataset); });
+  if (roll) { day = istToday(); rerender(); }
+}, 1000);
+load(false);
+</script>
+</body>
+</html>
